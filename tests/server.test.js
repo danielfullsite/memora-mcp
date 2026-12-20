@@ -65,7 +65,7 @@ test("stdio handshake, notification, discovery and call", () => {
     call("memora_compare", { baseline: base, candidate: changed }),
   ]);
   assert.equal(replies.length, 3);
-  assert.equal(replies[0].result.serverInfo.version, "0.2.0-rc.1");
+  assert.equal(replies[0].result.serverInfo.version, "0.2.0-rc.2");
   assert.deepEqual(
     replies[1].result.tools.map((t) => t.name),
     ["memora_compare", "memora_validate_receipt"],

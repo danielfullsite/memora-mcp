@@ -1,6 +1,6 @@
 {
   "name": "memora-eval-mcp",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0-rc.2",
   "description": "Local stdio MCP server for paired retrieval checks and receipt verification",
   "author": "Daniel Ramonfaur",
   "license": "Apache-2.0",

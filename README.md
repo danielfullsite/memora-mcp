@@ -4,18 +4,18 @@ Two local tools over stdio. Node.js 22.13+ and npm are required. No account or c
 
 ## Install and connect
 
-After publication, use `npx --yes memora-eval-mcp@0.2.0-rc.1`. The process waits silently for newline-delimited JSON-RPC. The executable installed by this package is `memora-mcp`. Always specify the package name shown here when using npx.
+After publication, use `npx --yes memora-eval-mcp@0.2.0-rc.2`. The process waits silently for newline-delimited JSON-RPC. The executable installed by this package is `memora-mcp`. Always specify the package name shown here when using npx.
 
 For Claude Code (project .mcp.json) or Cursor (.cursor/mcp.json), merge this entry into your configuration.
 
 ```json
-{"mcpServers":{"memora":{"command":"npx","args":["--yes","memora-eval-mcp@0.2.0-rc.1"]}}}
+{"mcpServers":{"memora":{"command":"npx","args":["--yes","memora-eval-mcp@0.2.0-rc.2"]}}}
 ```
 
 For Codex CLI use the command below.
 
 ```sh
-codex mcp add memora -- npx --yes memora-eval-mcp@0.2.0-rc.1
+codex mcp add memora -- npx --yes memora-eval-mcp@0.2.0-rc.2
 ```
 
 Alternatively use the native ~/.codex/config.toml format.
@@ -23,7 +23,7 @@ Alternatively use the native ~/.codex/config.toml format.
 ```toml
 [mcp_servers.memora]
 command = "npx"
-args = ["--yes", "memora-eval-mcp@0.2.0-rc.1"]
+args = ["--yes", "memora-eval-mcp@0.2.0-rc.2"]
 ```
 
 ## Reproduce before publication
@@ -52,6 +52,8 @@ Usa Node.js 22.13 o posterior y npm. Para probar antes de publicar, ejecuta los 
 
 ## Publishing / Publicación
 
-RC1 is reserved for manual npm publication with the next tag. For later versions configure the npm GitHub Actions trusted publisher with owner danielfullsite, repository memora-mcp, file release.yml and environment npm. Protect that environment for reviewed version tags only. A matching version tag on main builds, tests and publishes with provenance. Manual workflow runs only build. La primera versión se publica desde la máquina del titular. Las siguientes usan OIDC.
+For memora-eval-mcp, use the npm GitHub Actions trusted publisher with owner danielfullsite, repository memora-mcp, workflow release.yml and environment npm. Protect the environment for reviewed version tags only. Starting with RC2, a matching version tag on main triggers publication via OIDC with provenance. Prereleases use the next channel. Manual workflow runs only build.
+
+Desde RC2, el tag de versión correspondiente en main activa la publicación de memora-eval-mcp mediante OIDC con procedencia verificable. Las versiones candidatas usan el canal next. La ejecución manual sólo compila.
 
 Copyright 2026 Daniel Ramonfaur · [Apache License 2.0](LICENSE)
