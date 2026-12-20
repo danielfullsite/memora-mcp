@@ -1,0 +1,57 @@
+# Memora MCP
+
+Two local tools over stdio. Node.js 22.13+ and npm are required. No account or credentials. The first install downloads the package and its two pinned dependencies. The server makes no network requests. Your client may send tool arguments and results to a model, so use opaque IDs and keep sensitive inputs out of prompts.
+
+## Install and connect
+
+After publication, use `npx --yes memora-eval-mcp@0.2.0-rc.1`. The process waits silently for newline-delimited JSON-RPC. The executable installed by this package is `memora-mcp`. Always specify the package name shown here when using npx.
+
+For Claude Code (project .mcp.json) or Cursor (.cursor/mcp.json), merge this entry into your configuration.
+
+```json
+{"mcpServers":{"memora":{"command":"npx","args":["--yes","memora-eval-mcp@0.2.0-rc.1"]}}}
+```
+
+For Codex CLI use the command below.
+
+```sh
+codex mcp add memora -- npx --yes memora-eval-mcp@0.2.0-rc.1
+```
+
+Alternatively use the native ~/.codex/config.toml format.
+
+```toml
+[mcp_servers.memora]
+command = "npx"
+args = ["--yes", "memora-eval-mcp@0.2.0-rc.1"]
+```
+
+## Reproduce before publication
+
+In a clean checkout, run `npm ci --ignore-scripts`, then `node --test`. To use this checkout in any client set command to `node` and args to an array containing the absolute path to bin/memora-mcp.mjs.
+
+```sh
+node bin/memora-mcp.mjs <<'JSON'
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","clientInfo":{"name":"local","version":"1"},"capabilities":{}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"memora_compare","arguments":{"baseline":[{"question":"q","expected":"a","actual":"a"}],"candidate":[{"question":"q","expected":"a","actual":"b"}]}}}
+JSON
+```
+
+Expect two tools. The last reply contains an unsigned memora.paired.v1 receipt with status FAIL, total 1, regressions 1 and fixes 0. Pass that receipt object as the receipt argument to memora_validate_receipt. Expect valid true, signatureStatus unsigned and status FAIL.
+
+## Tools
+
+- **memora_compare** requires baseline and candidate arrays with identical questions, ordering and expected IDs. Each row has question (string), expected and actual (document ID or null for abstention). Optional minAccuracy is an integer percent from 0 to 100, maxRegressions a nonnegative integer (both default 0), and critical an array of unique zero-based row indices (default empty). A critical miss always fails. Receipt indices start at 1.
+- **memora_validate_receipt** takes receipt (paired v1, legacy v2 or signed v3). Supply publicKeyPem only for v3, using an independently trusted Ed25519 SPKI public key. Never paste private keys. A verified signature authenticates the normalized payload against that key. Check status, origin, scope and freshness separately. Treat tool errors as a stop. Limit each request to 64 KiB.
+
+## Español
+
+Usa Node.js 22.13 o posterior y npm. Para probar antes de publicar, ejecuta los pasos de instalación local y el bloque JSON anterior. Al cambiar la respuesta correcta por otra, memora_compare devuelve FAIL con una regresión. Pasa el recibo completo a memora_validate_receipt. Un recibo válido puede documentar un fallo. Para v3 aporta la clave pública de confianza obtenida por otra vía. El servidor sólo usa stdio. El cliente puede compartir los argumentos con su modelo.
+
+## Publishing / Publicación
+
+RC1 is reserved for manual npm publication with the next tag. For later versions configure the npm GitHub Actions trusted publisher with owner danielfullsite, repository memora-mcp, file release.yml and environment npm. Protect that environment for reviewed version tags only. A matching version tag on main builds, tests and publishes with provenance. Manual workflow runs only build. La primera versión se publica desde la máquina del titular. Las siguientes usan OIDC.
+
+Copyright 2026 Daniel Ramonfaur · [Apache License 2.0](LICENSE)

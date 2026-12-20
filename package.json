@@ -1,0 +1,32 @@
+{
+  "name": "memora-eval-mcp",
+  "version": "0.2.0-rc.1",
+  "description": "Local stdio MCP server for paired retrieval checks and receipt verification",
+  "author": "Daniel Ramonfaur",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielfullsite/memora-mcp.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "memora-mcp": "bin/memora-mcp.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "memora-core": "0.2.0-rc.2",
+    "memora-contract": "0.2.0-rc.2"
+  }
+}
