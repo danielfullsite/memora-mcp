@@ -1,5 +1,7 @@
 # Memora MCP
 
+> **Part of [Memora Checks](https://github.com/danielfullsite/memora-checks)**, the canonical repository: README, examples, benchmark replay, issues and discussions live there. This repository holds the stdio MCP server built on the same checks. Star and file issues on memora-checks so everything stays in one place.
+
 Two local tools over stdio. Node.js 22.13+ and npm are required. No account or credentials. The first install downloads the package and its two pinned dependencies. The server makes no network requests. Your client may send tool arguments and results to a model, so use opaque IDs and keep sensitive inputs out of prompts.
 
 ## Install and connect
