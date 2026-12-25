@@ -4,6 +4,12 @@
 
 Two local tools over stdio. Node.js 22.13+ and npm are required. No account or credentials. The first install downloads the package and its two pinned dependencies. The server makes no network requests. Your client may send tool arguments and results to a model, so use opaque IDs and keep sensitive inputs out of prompts.
 
+## Glama listing
+
+[![Memora MCP server on Glama](https://glama.ai/mcp/servers/danielfullsite/memora-mcp/badges/score.svg)](https://glama.ai/mcp/servers/danielfullsite/memora-mcp)
+
+Before installing, you can [browse the server's tools and quality score on Glama](https://glama.ai/mcp/servers/danielfullsite/memora-mcp) and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Install and connect
 
 After publication, use `npx --yes memora-eval-mcp@0.2.0-rc.2`. The process waits silently for newline-delimited JSON-RPC. The executable installed by this package is `memora-mcp`. Always specify the package name shown here when using npx.
