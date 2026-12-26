@@ -10,6 +10,21 @@ Two local tools over stdio. Node.js 22.13+ and npm are required. No account or c
 
 Before installing, you can [browse the server's tools and quality score on Glama](https://glama.ai/mcp/servers/danielfullsite/memora-mcp) and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector).
 
+## Which check should I run?
+
+If your client shows `memora_compare`, follow [Install and connect](#install-and-connect) below for this local server.
+
+If you already use [Memora in Claude](https://claude.ai/directory/memora) or [Memora Checks in Dify](https://marketplace.dify.ai/plugin/danielfullsite/memora_checks), [download First Check](https://github.com/danielfullsite/memora-checks/raw/refs/heads/main/docs/first-check.html) and open the HTML file locally. The worksheet formats inputs for those two integrations. Their schemas differ from this server's.
+
+| Tool | Copy from the worksheet | Sample → corrected |
+| --- | --- | --- |
+| Claude · `memora_check` | Claude request | HOLD → PASS |
+| Dify · Compare Retrieval Revisions | Baseline JSON and Candidate JSON, Top K = 1 | BLOCK → PASS |
+
+For your own run, pick one question with a reviewed source. Assign anonymous IDs to each revision offline. Enter the approved ID and the first result from each run. Keep customer text and credentials out of the worksheet and chat. Only paste authorized IDs into the service you choose. The result covers the first retrieved source for one question.
+
+[Share an optional outcome or ask for help](https://github.com/danielfullsite/memora-checks/issues/4#issuecomment-8100473987) with just the tool, sample or own case, and outcome. Omit IDs and raw outputs.
+
 ## Install and connect
 
 After publication, use `npx --yes memora-eval-mcp@0.2.0-rc.2`. The process waits silently for newline-delimited JSON-RPC. The executable installed by this package is `memora-mcp`. Always specify the package name shown here when using npx.
