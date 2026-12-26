@@ -1,6 +1,7 @@
 {
   "name": "memora-eval-mcp",
   "version": "0.2.0-rc.2",
+  "mcpName": "io.github.danielfullsite/memora-mcp",
   "description": "Local stdio MCP server for paired retrieval checks and receipt verification",
   "author": "Daniel Ramonfaur",
   "license": "Apache-2.0",
