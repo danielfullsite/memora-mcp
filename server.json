@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.danielfullsite/memora-mcp",
+  "title": "Memora Checks",
+  "description": "Local stdio tools that diff two retrieval runs question by question and verify receipts.",
+  "repository": {
+    "url": "https://github.com/danielfullsite/memora-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0-rc.2",
+  "websiteUrl": "https://github.com/danielfullsite/memora-checks",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "memora-eval-mcp",
+      "version": "0.2.0-rc.2",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
